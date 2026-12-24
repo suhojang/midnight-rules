@@ -1,0 +1,108 @@
+/* 자정의 교칙: 자정에 시작해 맨 아래에서 해가 뜬다. 색은 게임 화면(ui_style.gd)에서 가져왔다. */
+:root { --night: #0b0f1f; --line: #4a5168; --chalk: #eef0f4; --muted: #b4bacb; --amber: #f2b33d; --go: #3dff88; --paper: #e6e1d1; --edge: clamp(20px, 5vw, 80px); }
+body { color: var(--chalk); background: var(--night); }
+section { padding: clamp(56px, 9vw, 120px) var(--edge); }
+h2 { font: 400 clamp(2.1rem, 4.6vw, 3.6rem)/1.1 var(--sign); }
+h2 + p { margin-top: 12px; max-width: 36em; color: var(--muted); }
+a { color: var(--go); text-underline-offset: 4px; }
+.button.exit-sign { color: #d6ffe6; background: #0c3a26; border: 3px solid var(--go); border-radius: 5px; box-shadow: 0 0 44px #3dff8838; }
+.button.exit-sign:hover { background: #146442; }
+
+/* 손전등이 게임 화면을 비춘다 */
+.hero { position: relative; display: grid; grid-template-columns: minmax(300px, 4fr) 8fr; gap: clamp(24px, 4vw, 64px); align-items: center; min-height: 100vh; min-height: 100svh; padding-block: 120px 60px; overflow: hidden; }
+.hero h1 { font: 400 clamp(4rem, 9vw, 9rem)/0.94 var(--sign); }
+.lead { margin: 20px 0 26px; font-size: 1.15rem; max-width: 24em; text-wrap: pretty; }
+.words, .hero .clip { position: relative; z-index: 2; }
+.hero .clip { --clip-ink: #eef0f4; --clip-paper: #0b0f1f; border: 3px solid var(--line); animation: lit 0.9s 0.25s ease-out both; }
+@keyframes lit { 0% { filter: brightness(0.12); } 40% { filter: brightness(0.9); } 55% { filter: brightness(0.35); } 100% { filter: none; } }
+.hero .player { position: absolute; z-index: 3; left: calc(var(--edge) + 23vw); bottom: 5vh; width: 120px; height: 120px; background: url("../img/school/player.webp") 0 66.666% / 300% 400%; }
+.hero .beam { position: absolute; z-index: 1; left: calc(var(--edge) + 23vw + 96px); right: -10vw; bottom: calc(5vh - 26vh + 62px); height: 90vh; background: linear-gradient(90deg, #d9dff5b0, #8f9ac833 55%, #0000 92%); clip-path: polygon(0 71%, 100% 0, 100% 100%, 0 72.5%); }
+
+/* 게임의 하는 법 그림. 순서가 있는 한 줄이라 칸을 나누기만 한다. */
+.howto ol { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 32px; border: 3px solid var(--line); background: #10131e; }
+.howto li { padding: 20px 20px 22px; line-height: 1.5; }
+.howto li + li { border-left: 3px solid var(--line); }
+.howto img { width: 100%; margin-bottom: 14px; }
+.howto li:last-child { color: var(--amber); }
+
+/* 교실 뒤 게시판 */
+.board { background: linear-gradient(#0000 0 60px, #2c6350 60px calc(100% - 60px), #0000 calc(100% - 60px)); padding-block: 130px; }
+.board::before, .board::after { content: ""; display: block; height: 16px; margin-inline: calc(var(--edge) * -1); background: #8a6a48; border-block: 3px solid #1b1d26; }
+.board::before { margin-top: -78px; margin-bottom: 56px; }
+.board::after { margin-top: 56px; margin-bottom: -78px; }
+.board h2 + p { color: #d9ebe2; }
+.board ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 34px 30px; margin-top: 40px; }
+.board li { position: relative; padding: 14px 14px 16px; color: #1b1d26; background: var(--paper); box-shadow: 4px 6px 0 #1a3d31; line-height: 1.4; }
+.board li::before { content: ""; position: absolute; top: -11px; left: 50%; width: 46px; height: 20px; translate: -50%; background: #ff5338; border: 3px solid #1b1d26; }
+.board li:nth-child(3n + 1) { rotate: -1.4deg; }
+.board li:nth-child(3n) { rotate: 1.1deg; }
+.board li:nth-child(4n) { translate: 0 8px; }
+.board img { width: 100%; margin-bottom: 12px; background: #10131e; }
+
+/* 1층에서 옥상으로 올라가는 계단. 오른쪽으로 갈수록 새벽이 온다. */
+.climb { --rise: 46px; }
+.climb ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; margin-top: 28px; margin-inline: calc(var(--edge) * -1); }
+.climb li { --step: 0; padding: 0 0 calc(18px + var(--step) * var(--rise)); border-right: 3px solid var(--night); background: var(--tone); }
+.climb li:nth-child(1) { --step: 0; --tone: #161d36; }
+.climb li:nth-child(2) { --step: 1; --tone: #1f2850; }
+.climb li:nth-child(3) { --step: 2; --tone: #35407e; }
+.climb li:nth-child(4) { --step: 3; --tone: #58477f; }
+.climb li:nth-child(5) { --step: 4; --tone: #80588e; }
+.climb li:nth-child(6) { --step: 5; --tone: #a8636f; }
+.climb img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-top: 6px solid #eef0f4; }
+.climb h3 { margin: 14px 16px 4px; font: 400 1.5rem/1.15 var(--sign); }
+.climb li p { margin: 0 16px; line-height: 1.45; }
+
+.together { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(24px, 5vw, 80px); align-items: start; }
+.together h2 { grid-column: 1 / -1; }
+.together[hidden] { display: none; }
+.together p + p { margin-top: 0.8em; }
+.crew { display: flex; justify-content: center; }
+.crew li { width: 25%; max-width: 132px; aspect-ratio: 1; background: 0 0 / 300% 400%; }
+.crew li:nth-child(1) { background-image: url("../img/school/player.webp"); }
+.crew li:nth-child(2) { background-image: url("../img/school/player_2.webp"); }
+.crew li:nth-child(3) { background-image: url("../img/school/player_3.webp"); }
+.crew li:nth-child(4) { background-image: url("../img/school/player_4.webp"); }
+.pings { grid-column: 2; display: flex; justify-content: center; gap: 12px 24px; }
+.pings li { font: 400 1.2rem/1.2 var(--sign); text-align: center; }
+.pings img { width: 72px; margin: 0 auto 6px; }
+
+.controls dl { display: grid; gap: 18px; margin: 26px 0 18px; }
+.controls dl div { display: grid; grid-template-columns: 11em 1fr; gap: 4px 24px; }
+.controls dt { font: 400 1.35rem/1.35 var(--sign); }
+.controls dd { margin: 0; }
+kbd { display: inline-block; min-width: 2em; margin-right: 4px; padding: 4px 7px 1px; font: 400 1.05rem/1.2 var(--sign); text-align: center; background: #232a40; border: 2px solid var(--line); border-bottom-width: 5px; border-radius: 5px; }
+
+/* 해가 뜬다. 여기가 출구다. */
+.dawn { position: relative; display: grid; place-items: center; min-height: 96vh; padding-block: 220px 200px; color: #d6ffe6;
+  background: url("../img/school/skyline.webp") 50% 100% / max(100%, 900px) auto no-repeat, radial-gradient(circle at 50% 78%, #fff3c4 0 90px, #ffcf8a 92px, #0000 420px), linear-gradient(var(--night), #35407e 26%, #80588e 50%, #d98a80 72%, #ffcf8a 92%); }
+.door { position: relative; width: min(100%, 620px); padding: 30px clamp(20px, 4vw, 40px) 28px; background: #0c3a26; border: 6px solid var(--go); border-radius: 10px; box-shadow: 0 0 90px #3dff8866; }
+.door h2 { margin-bottom: 14px; color: var(--go); }
+.door > * + * { margin-top: 16px; }
+.door .play { color: #0c3a26; background: #d6ffe6; border-radius: 5px; }
+.door dl { font-size: 0.95rem; }
+.door .help { margin-top: 18px; }
+
+@media (max-width: 1099px) {
+  .climb ol { grid-auto-flow: row; grid-auto-columns: auto; margin-inline: 0; }
+  .climb li { display: grid; grid-template-columns: 38% 1fr; align-content: center; column-gap: 0; margin-left: calc(var(--step) * 2.2%); padding: 0; border-right: 0; border-bottom: 3px solid var(--night); }
+  .climb img { grid-row: 1 / 3; aspect-ratio: 4 / 3; height: 100%; border-top: 0; border-left: 6px solid #eef0f4; }
+  /* 납작한 칸에서도 주인공이 보이게, 그림마다 보일 높이를 맞춘다. */
+  .climb li:nth-child(1) img, .climb li:nth-child(6) img { object-position: 50% 10%; }
+  .climb li:nth-child(2) img, .climb li:nth-child(5) img { object-position: 50% 95%; }
+  .climb h3 { align-self: end; }
+  .climb li p { padding-bottom: 14px; }
+}
+@media (max-width: 859px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; padding-block: 130px 40px; }
+  .hero .player, .hero .beam { display: none; }
+  .hero .clip { grid-row: 2; margin-inline: calc(var(--edge) * -1); border-inline: 0; }
+  .howto ol { grid-template-columns: 1fr 1fr; }
+  .howto li:nth-child(3) { border-left: 0; }
+  .howto li:nth-child(n + 3) { border-top: 3px solid var(--line); }
+  .howto li { padding: 14px; }
+  .together { grid-template-columns: 1fr; }
+  .pings { grid-column: 1; }
+  .controls dl div { grid-template-columns: 1fr; }
+  .dawn { padding-block: 160px 150px; }
+}

@@ -1,0 +1,12 @@
+/* 자정의 교칙의 띠와 종이. 안내 쪽은 교실 뒤 게시판에 압정으로 꽂은 가정통신문이다. */
+:root { --ink: #1b1d26; --ground: #2c6350; --sheet: #f0ebdc; --frame: 0; --cell: #fbf8ee; --rule: #bdb69f; --notice: #f2b33d; }
+.front .bar { justify-content: flex-end; color: #eef0f4; }
+/* 해 뜨는 마을의 땅이 그대로 이어진다. skyline.webp의 맨 아래 색이다. */
+.front .foot { color: #eef0f4; background: #3c2e57; }
+.guide .bar { background: #c79a63; border-bottom: 4px solid var(--ink); }
+.guide main { box-shadow: 6px 9px 0 #1a3d31; }
+.guide main::before, .guide main::after { content: ""; position: absolute; top: -13px; width: 30px; height: 30px; background: #ff5338; border: 4px solid var(--ink); border-radius: 50%; }
+.guide main::before { left: 22px; }
+.guide main::after { right: 22px; }
+.guide h1 { padding-bottom: 14px; border-bottom: 4px double var(--ink); }
+.guide .foot { color: #eaf5ef; }

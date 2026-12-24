@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자정의 교칙</title>
+<meta name="description" content="밤 12시, 학교가 내 물건을 삼켰다. 하나 되찾을 때마다 이상한 교칙이 하나씩 늘어나는 게임입니다.">
+<meta name="theme-color" content="#0b0f1f">
+<link rel="icon" href="img/school/icon.webp">
+<link rel="preload" href="fonts/do_hyeon.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/school.css">
+<link rel="stylesheet" href="css/look_school.css">
+<script src="js/clip.js" defer></script>
+</head>
+<body class="front">
+<header class="bar">
+  <nav aria-label="안내">
+    <a href="install/">설치하는 법</a>
+    <a href="parents/">보호자 안내</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="words">
+      <h1>자정의<br>교칙</h1>
+      <p class="lead">밤 12시, 학교가 내 물건을 삼켰다. 하나 되찾을 때마다 이상한 교칙이 하나씩 늘어난다. 몇 개까지 챙겨서 나올래?</p>
+      <p><a class="button exit-sign" href="#get">출구로 나가기</a></p>
+    </div>
+    <span class="beam" aria-hidden="true"></span>
+    <span class="player" aria-hidden="true"></span>
+    <figure class="clip">
+      <video src="video/midnight-rules.mp4" poster="img/school/clip_poster.webp" width="1600" height="720" controls muted loop playsinline preload="none" aria-label="어두운 학교에서 물건을 집자 교칙이 늘고, 종이 울리고, 교칙을 어겨 실내화 떼에 쫓기는 게임 화면"></video>
+      <figcaption>
+        <p>검사 로봇이 게임하는 화면을 그대로 녹화했습니다.</p>
+        <div class="clip-buttons" hidden><button class="clip-play" type="button">멈추기</button><button class="clip-sound" type="button">소리 켜기</button></div>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="howto" aria-labelledby="howto">
+    <h2 id="howto">한 판은 2~3분</h2>
+    <ol>
+      <li><img src="img/school/howto_1.webp" width="480" height="270" alt="">손전등을 비춰 내 물건을 찾고 되찾는다.</li>
+      <li><img src="img/school/howto_2.webp" width="480" height="270" alt="">되찾을 때마다 방송이 나오고 교칙이 하나 늘어난다.</li>
+      <li><img src="img/school/howto_3.webp" width="480" height="270" alt="">교칙을 어기면 실내화 떼가 쫓아온다.</li>
+      <li><img src="img/school/howto_4.webp" width="480" height="270" alt="">꼭 챙길 만큼 챙기면 출구가 열린다. 나갈까, 하나 더 챙길까?</li>
+    </ol>
+  </section>
+
+  <section class="board" aria-labelledby="rules">
+    <h2 id="rules">이 학교의 교칙</h2>
+    <p>한꺼번에 다 지키는 것은 아닙니다. 어느 것이 켜질지는 물건을 집어 봐야 압니다.</p>
+    <ul>
+      <li><img src="img/school/rule_bell_freeze.webp" width="320" height="180" alt="">종이 울리면 멈추세요.</li>
+      <li><img src="img/school/rule_red_room_dark.webp" width="320" height="180" alt="">빨간 불이 켜진 방에서는 손전등을 끄세요.</li>
+      <li><img src="img/school/rule_no_slipper_tiles.webp" width="320" height="180" alt="">실내화 그림을 밟지 마세요.</li>
+      <li><img src="img/school/rule_no_left_on_air.webp" width="320" height="180" alt="">방송 중에는 왼쪽으로 가지 마세요.</li>
+      <li><img src="img/school/rule_other_door.webp" width="320" height="180" alt="">들어온 문으로 나가지 마세요.</li>
+      <li><img src="img/school/rule_no_light_on_eyes.webp" width="320" height="180" alt="">눈 뜬 사물함을 비추지 마세요.</li>
+      <li><img src="img/school/rule_room_on_green.webp" width="320" height="180" alt="">초록 불이 켜지면 방 안으로 들어가세요.</li>
+      <li><img src="img/school/rule_no_stop_at_mirror.webp" width="320" height="180" alt="">거울 앞에서 멈추지 마세요.</li>
+      <li><img src="img/school/rule_against_arrows.webp" width="320" height="180" alt="">바닥 화살표와 반대로만 걸으세요.</li>
+    </ul>
+  </section>
+
+  <section class="climb" aria-labelledby="climb">
+    <h2 id="climb">옥상까지 스테이지 30개</h2>
+    <p>한 층 올라갈 때마다 처음 보는 함정이 기다린다.</p>
+    <ol>
+      <li><img src="img/school/place_classroom.webp" width="448" height="560" alt="1층 교실의 게임 화면" loading="lazy"><h3>1층 교실</h3><p>교칙을 어기면 사물함이 열리고 실내화 떼가 나온다.</p></li>
+      <li><img src="img/school/place_science.webp" width="448" height="560" alt="과학실의 게임 화면" loading="lazy"><h3>과학실</h3><p>쏟은 물을 밟으면 멈추지 못한다.</p></li>
+      <li><img src="img/school/place_cafeteria.webp" width="448" height="560" alt="급식실의 게임 화면" loading="lazy"><h3>급식실</h3><p>식판 탑은 스치기만 해도 무너진다.</p></li>
+      <li><img src="img/school/place_library.webp" width="448" height="560" alt="도서관의 게임 화면" loading="lazy"><h3>도서관</h3><p>책장이 움직여 방금 온 길이 없어진다.</p></li>
+      <li><img src="img/school/place_gym.webp" width="448" height="560" alt="체육관의 게임 화면" loading="lazy"><h3>체육관</h3><p>되찾으려던 도시락이 다리를 꺼내 달아난다.</p></li>
+      <li><img src="img/school/place_rooftop.webp" width="448" height="560" alt="옥상 가는 길의 게임 화면" loading="lazy"><h3>옥상 가는 길</h3><p>빗자루가 순찰을 돈다. 손전등을 비추면 시치미를 뗀다.</p></li>
+    </ol>
+  </section>
+
+
+  <section class="controls" aria-labelledby="controls">
+    <h2 id="controls">움직이는 법</h2>
+    <dl>
+      <div><dt>휴대폰과 태블릿</dt><dd>화면 왼쪽을 밀어 걷는다. 오른쪽 버튼으로 집고, 손전등을 켜고 끈다.</dd></div>
+      <div><dt>컴퓨터</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 또는 방향키로 걷는다. <kbd>E</kbd> 집기, <kbd>F</kbd> 손전등.</dd></div>
+    </dl>
+    <p>손전등을 끄면 까치발로 걷는다. 느린 대신 조용하다.</p>
+  </section>
+
+  <section class="get dawn" id="get" aria-labelledby="get-title">
+    <div class="door">
+      <h2 id="get-title">출구</h2>
+      <p>안드로이드 앱은 준비 중입니다. 다 만들면 여기에서 내려받을 수 있습니다.</p>
+      <p class="buttons">
+      </p>
+      <p class="help"><a href="install/">설치하는 법</a>을 먼저 읽어 주세요. 어린 사람은 보호자와 함께 설치하세요.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <nav class="others" aria-label="다른 게임">
+    <a href="https://suhojang.github.io/half-monsters/"><img src="img/others/half-monsters.webp" width="96" height="96" alt="" loading="lazy"><b>반반 괴물 쟁탈전</b> <span>냉장고 앞쪽에 오리 뒤쪽을 붙이는 90초</span></a>
+    <a href="https://suhojang.github.io/worst-park/"><img src="img/others/worst-park.webp" width="96" height="96" alt="" loading="lazy"><b>최악의 놀이공원</b> <span>함정을 숨긴 놀이기구에 친구 태우기</span></a>
+  </nav>
+  <nav class="links" aria-label="이 홈페이지">
+    <a href="install/">설치하는 법</a>
+    <a href="parents/">보호자 안내</a>
+    <a href="privacy/">개인정보 처리방침</a>
+  </nav>
+</footer>
+</body>
+</html>
