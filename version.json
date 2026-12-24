@@ -1,7 +1,7 @@
 {
-  "versionCode": 5,
-  "versionName": "1.2.2",
-  "apk": "https://github.com/suhojang/midnight-rules/releases/download/v1.2.2/midnight-rules-1.2.2.apk",
-  "size": 32915278,
-  "sha256": "ba25e83d7a9745cb321bacc4419a54300754635c790532fc65ddc8103d8bf828"
+  "versionCode": 6,
+  "versionName": "1.3.0",
+  "apk": "https://github.com/suhojang/midnight-rules/releases/download/v1.3.0/midnight-rules-1.3.0.apk",
+  "size": 32962412,
+  "sha256": "53477238152bdf40aa142f54546cac09276db8980f7c2678f2d5db76ed1ed765"
 }
