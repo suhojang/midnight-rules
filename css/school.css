@@ -40,6 +40,16 @@ a { color: var(--go); text-underline-offset: 4px; }
 .board img { width: 100%; margin-bottom: 12px; background: #10131e; }
 
 /* 1층에서 옥상으로 올라가는 계단. 오른쪽으로 갈수록 새벽이 온다. */
+.letters { color: #1b1d26; background: #3f4a74; }
+.letters h2, .letters h2 + p { color: var(--chalk); }
+.letters ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px clamp(20px, 3vw, 44px); margin-top: 40px; }
+.letters li { position: relative; padding: 30px 26px 26px; background: var(--paper); box-shadow: 5px 7px 0 #1b1d26; font-size: 1.15rem; line-height: 1.45; }
+.letters li:nth-child(odd) { rotate: -1.2deg; }
+.letters li:nth-child(even) { rotate: 0.9deg; }
+.letters li img { position: absolute; top: -26px; right: 14px; width: 76px; height: 76px; }
+.letters h3 { margin-bottom: 6px; font: 400 1.5rem/1.2 var(--sign); }
+.letters .reply { display: flex; align-items: center; gap: 16px; margin-top: 36px; color: var(--chalk); }
+.letters .reply img { width: 64px; height: 64px; }
 .climb { --rise: 46px; }
 .climb ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; margin-top: 28px; margin-inline: calc(var(--edge) * -1); }
 .climb li { --step: 0; padding: 0 0 calc(18px + var(--step) * var(--rise)); border-right: 3px solid var(--night); background: var(--tone); }
@@ -87,6 +97,7 @@ kbd { display: inline-block; min-width: 2em; margin-right: 4px; padding: 4px 7px
 
 @media (min-width: 1300px) { .board ul:has(li:nth-child(10)) { grid-template-columns: repeat(5, 1fr); gap: 34px 24px; } }
 @media (max-width: 1099px) {
+  .letters ul { grid-template-columns: 1fr; }
   .climb ol { grid-auto-flow: row; grid-auto-columns: auto; margin-inline: 0; }
   .climb li { display: grid; grid-template-columns: 38% 1fr; align-content: center; column-gap: 0; margin-left: calc(var(--step) * 2.2%); padding: 0; border-right: 0; border-bottom: 3px solid var(--night); }
   .climb img { grid-row: 1 / 3; aspect-ratio: 4 / 3; height: 100%; border-top: 0; border-left: 6px solid #eef0f4; }
